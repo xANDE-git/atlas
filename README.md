@@ -26,7 +26,7 @@ Eu vendo páginas na internet para negócios locais que aparecem no Google sem s
 
 1. Abro o Atlas. A aba **O que fazer agora** lista os negócios que ainda não chamei e estão abertos.
 2. Clico em **Approach** no primeiro da fila. O cartão se expande ali mesmo, sem recarregar a tela, com os textos prontos.
-3. Copio o cumprimento e abro o WhatsApp pelo botão do cartão. Quando a pessoa responde, copio a abertura e, se ela se interessar, o vídeo e a proposta.
+3. Copio o cumprimento e abro o WhatsApp pelo botão do cartão. Quando a pessoa responde, copio a abertura e mando o vídeo logo em seguida, sem perguntar se ela quer ver, e espero a resposta. A proposta só vai se ela mostrar interesse.
 4. Clico em **Já chamei**, escolho o resultado, e o Atlas grava a data e agenda a cobrança, ou descarta o contato.
 5. Tudo que eu mudo é gravado na hora no banco de dados; a tela se atualiza sozinha.
 

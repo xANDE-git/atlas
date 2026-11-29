@@ -36,6 +36,8 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
     if (celular) await send('Emulation.setTouchEmulationEnabled', { enabled: true });
     await send('Page.navigate', { url });
     await espera(3500); // carrega e termina as animações de entrada
+    // ESCONDE="#perguntas,.rodape" tira seções da captura (para vídeos curtos)
+    if (process.env.ESCONDE) { await ev("(function(){var st=document.createElement(\"style\");st.textContent=\""+process.env.ESCONDE+"{display:none!important}\";document.head.appendChild(st)})()"); await espera(300); }
 
     // seta de mouse e efeito de clique, desenhados na própria página
     await ev(`(function(){
@@ -68,6 +70,12 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
         return {y:y, id:s.id||('s'+i), tx:r?r.left+Math.min(r.width/2,90):innerWidth*0.65, ty:ty, botao:!!(alvo&&/botao|link-forte/.test(alvo.className))};
       });
     })()`);
+    // ROTEIRO="sel1|sel2|..." (seletores CSS): o vídeo para só nesses pontos, nessa ordem. Prefixo "~" centraliza o elemento na tela.
+    if (process.env.ROTEIRO) {
+      const sels = process.env.ROTEIRO.split("|");
+      const novo = await ev("(function(){var max=document.documentElement.scrollHeight-innerHeight;return "+JSON.stringify(sels)+".map(function(q,i){var c=q.charAt(0)===\"~\";var e=document.querySelector(c?q.slice(1):q);if(!e)return null;var r=e.getBoundingClientRect();var y=r.top+scrollY-(c?(innerHeight-r.height)/2:8);return {y:Math.max(0,Math.min(max,y)),id:q,tx:innerWidth*0.65,ty:null,botao:false};}).filter(Boolean)})()");
+      plano.length = 0; novo.forEach(p => plano.push(p));
+    }
     // monta os quadros-chave
     const n = plano.length;
     const dur = { intro: 2.4, mov: Number(process.env.MOV) || 1.5, fim: 2.0 }; // MOV=1.0 deixa o vídeo mais curto (ex.: 15 s com 8 seções)
@@ -88,6 +96,11 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
       t += dwell; kf.push({ t, y: p.y, x: Math.min(W - 40, Math.max(40, p.tx)) + 14, cy: vy(p) + 10, clique: p.botao && i === n - 1 });
     }
     kf.push({ t: t + 0.4, y: kf[kf.length - 1].y, x: kf[kf.length - 1].x, cy: kf[kf.length - 1].cy });
+    if (process.env.CONTINUO) { // CONTINUO=1: uma rolagem única e lenta do topo ao fim, em TOTAL segundos (vídeo curto de 15 s)
+      const yf = plano[n - 1].y, x0 = W * 0.8, y0 = H * 0.85;
+      kf.length = 0;
+      kf.push({ t: 0, y: 0, x: x0, cy: y0 }, { t: 1.2, y: 0, x: x0, cy: y0 }, { t: TOTAL - 1, y: yf, x: x0, cy: y0 }, { t: TOTAL, y: yf, x: x0, cy: y0 });
+    }
     const fim = kf[kf.length - 1].t;
     const ease = x => x * x * x * (x * (x * 6 - 15) + 10); // arranca e freia devagar (suave de verdade)
     const easeSeta = x => 1 - Math.pow(1 - x, 2.4) * (1 - 0.0) ; // seta: sai rápido e assenta devagar, como a mão

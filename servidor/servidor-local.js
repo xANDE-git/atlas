@@ -31,17 +31,17 @@ http.createServer(function (req, res) {
   const partes = rel.split("/").filter(Boolean);
   if (partes.some(function (p) { return p.startsWith(".") || p === "node_modules" || p === ".."; })) return responde(res, 403, "Bloqueado.");
   // vídeos de demonstração para o WhatsApp (videos/whatsapp/<nome>.mp4)
-  if ((partes[0] === "ver-video" || partes[0] === "abrir-pasta") && partes.length === 2) {
+  if ((partes[0] === "ver-video" || partes[0] === "abrir-pasta" || partes[0] === "abrir-imagem") && partes.length === 2) {
     const nome = partes[1];
-    const arq = path.join(RAIZ, "videos", "whatsapp", nome + ".mp4");
+    const arq = path.join(RAIZ, "videos", "whatsapp", nome + (partes[0] === "abrir-imagem" ? ".png" : ".mp4"));
     if (!/^[a-z0-9-]+$/.test(nome) || !fs.existsSync(arq)) return responde(res, 404, "Não achei esse vídeo em videos/whatsapp.");
     if (partes[0] === "ver-video") {
       res.writeHead(200, { "Content-Type": "video/mp4", "Content-Length": fs.statSync(arq).size, "Cache-Control": "no-store" });
       return fs.createReadStream(arq).pipe(res);
     }
     // abre o Explorador de Arquivos já com o vídeo selecionado: é só Ctrl+C e Ctrl+V no WhatsApp
-    if (partes[0] === "abrir-pasta") {
-      cp.spawn("explorer.exe", ["/select,\"" + arq + "\""], { windowsVerbatimArguments: true, detached: true, stdio: "ignore" }).unref();
+    if (partes[0] === "abrir-pasta" || partes[0] === "abrir-imagem") {
+      cp.execFile("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", path.join(__dirname, "abrir-explorer.ps1")], { env: Object.assign({}, process.env, { ARQ_ABRIR: arq }) }, function () {});
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
       return res.end("<!doctype html><meta charset=utf8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>Explorer aberto</title><body style=\"font:22px system-ui;display:grid;place-items:center;height:90vh;text-align:center\"><div><b>Explorer aberto com o vídeo selecionado.</b><br>Aperte Ctrl+C lá, feche esta aba e cole (Ctrl+V) no WhatsApp.</div><script>setTimeout(function(){window.close();},400);</script>");
     }
