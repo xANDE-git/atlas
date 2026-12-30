@@ -1,6 +1,6 @@
 # Atlas
 
-Painel que eu uso todo dia para prospectar pequenos negócios por WhatsApp: ele mostra quem chamar agora, o que dizer para cada um e o que fazer depois da resposta.
+Painel que eu uso todo dia para prospectar negócios locais pelo WhatsApp: ele mostra quem chamar agora, o que dizer para cada um e o que fazer depois da resposta.
 
 
 ![Fila "Para chamar agora"](docs/prints/01-para-chamar-agora.jpg)
@@ -34,7 +34,7 @@ Por baixo, é uma única página HTML. Ela lê e grava duas coleções (`sites` 
 
 ## Como foi feito
 
-O Atlas nasceu como uma ferramenta só para mim, não como projeto de portfólio. Por isso eu não li o código dele: o que me importava era o meu trabalho fluir, não entender cada linha. Foi ficando robusto e útil o bastante para eu querer mostrar.
+O Atlas nasceu como uma ferramenta só para mim, não como projeto de portfólio. Por isso o foco foi o meu trabalho fluir, e não o código ficar bonito para os outros. Foi ficando robusto e útil o bastante para eu querer mostrar.
 
 - **O que eu decidi:** o que o sistema faz e o que aparece na tela: a fila ordenada por horário, o texto de cada abordagem, o botão de WhatsApp, o que acontece depois de eu chamar, as abas de catálogo, a biblioteca de designs, não mandar link de vídeo, vídeo sem cursor de mouse e um visual que combina com o do meu [portfólio](https://xandemartinsc.pages.dev/carreira/). Cada função entrou porque eu senti falta dela usando.
 - **Como eu peço:** por áudio, explicando o que me incomoda e o que quero no lugar. Quando não sei como resolver, peço opções ao Claude e escolho a que serve ao meu uso. As primeiras sugestões nem sempre eram boas; nesses casos eu dizia como seria o ideal para mim e ele voltava com opções melhores. Discordei dele várias vezes, em design e em correção de bug.
